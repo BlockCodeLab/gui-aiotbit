@@ -56,6 +56,10 @@ aiotbit.blocks.fillCircle: 填充 x:%1 y:%2 半徑:%3 顏色 %4 的圓
 aiotbit.blocks.setLeds: 將第 %1 個燈設為顏色 %2 亮度 %3
 aiotbit.blocks.closeLeds: 關閉第 %1 個燈
 aiotbit.blocks.ledAll: 所有
+aiotbit.blocks.soundPlay: 播放TF卡音訊 %1
+aiotbit.blocks.soundPlayWait: 播放TF卡音訊 %1 並等待
+aiotbit.blocks.soundStop: 停止播放TF卡音訊
+aiotbit.blocks.soundRecord: 錄製 %1 秒音訊儲存到TF卡 %2
 
 esp32.blocks.wait: 等待 %1 毫秒
 esp32.blocks.break: 跳出重複

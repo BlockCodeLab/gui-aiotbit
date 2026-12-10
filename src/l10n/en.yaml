@@ -56,6 +56,10 @@ aiotbit.blocks.fillCircle: fill circle at x:%1 y:%2 radius %3 color %4
 aiotbit.blocks.setLeds: set LED %1 to color %2 brightness %3
 aiotbit.blocks.closeLeds: turn off LED %1
 aiotbit.blocks.ledAll: all
+aiotbit.blocks.soundPlay: start TF card sound %1
+aiotbit.blocks.soundPlayWait: play TF card sound %1 until done
+aiotbit.blocks.soundStop: stop playing TF card sound
+aiotbit.blocks.soundRecord: record %1 seconds sound save to TF card %2
 
 esp32.blocks.wait: wait %1 milliseconds
 esp32.blocks.break: break

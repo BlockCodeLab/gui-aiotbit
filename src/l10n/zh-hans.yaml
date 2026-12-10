@@ -1,7 +1,7 @@
-aiotbit.menubar.device: 智联板
+aiotbit.menubar.device: 智联板 aiot:bit
 aiotbit.menubar.device.firmware: 烧录 {name} v{version} 固件…
 aiotbit.menubar.device.caching: 正在缓存 {name} 最新固件…
-aiotbit.menubar.device.firmware.aiotbit: 智联板
+aiotbit.menubar.device.firmware.aiotbit: 智联板 aiot:bit
 aiotbit.menubar.device.firmware.xiaozhi: 小智
 
 aiotbit.blocks.ai: AI
@@ -56,6 +56,10 @@ aiotbit.blocks.fillCircle: 填充 x:%1 y:%2 半径:%3 颜色 %4 的圆
 aiotbit.blocks.setLeds: 将第 %1 个灯设为颜色 %2 亮度 %3
 aiotbit.blocks.closeLeds: 关闭第 %1 个灯
 aiotbit.blocks.ledAll: 所有
+aiotbit.blocks.soundPlay: 播放TF卡音频 %1
+aiotbit.blocks.soundPlayWait: 播放TF卡音频 %1 并等待
+aiotbit.blocks.soundStop: 停止播放TF卡音频
+aiotbit.blocks.soundRecord: 录制 %1 秒音频保存到TF卡 %2
 
 esp32.blocks.wait: 等待 %1 毫秒
 esp32.blocks.break: 跳出重复执行

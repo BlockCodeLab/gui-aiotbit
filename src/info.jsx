@@ -37,7 +37,7 @@ addLocalesMessages({
     'aiotbit.collaborator': 'Emakefun',
   },
   'zh-Hans': {
-    'aiotbit.name': 'aiot:bit',
+    'aiotbit.name': '智联板 aiot:bit',
     'aiotbit.description': '带摄像头的 AI 开发板。',
     'aiotbit.collaborator': '易创空间',
   },
