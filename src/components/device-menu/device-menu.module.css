@@ -3,17 +3,7 @@
   height: 20px;
 }
 
-.check-icon {
-  margin-right: calc(var(--space) / 2);
-  visibility: hidden;
-  width: 14px;
-}
-
-.check-icon.checked {
-  visibility: visible;
-}
-
-.blank-check-item>div {
+.blank-check-item > div {
   padding-left: calc(var(--space) / 2 + 14px);
 }
 

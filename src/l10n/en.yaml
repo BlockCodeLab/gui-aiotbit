@@ -1,18 +1,61 @@
-esp32.menubar.device: ESP32
-esp32.menubar.device.esp32: ESP32
-esp32.menubar.device.esp32s3: ESP32-S3
-esp32.menubar.device.esp32c3: ESP32-C3
-esp32.menubar.device.esp32c6: ESP32-C6
+aiotbit.menubar.device: aiot:bit
+aiotbit.menubar.device.firmware: Restore {name} v{version} firmware...
+aiotbit.menubar.device.caching: Caching {name} latest firmware...
+aiotbit.menubar.device.firmware.aiotbit: aiot:bit
+aiotbit.menubar.device.firmware.xiaozhi: Xiaozhi
 
-esp32.menubar.device.nulllab: NULLLAB
-esp32.menubar.device.esp32IotBoard: ESP32 IOT Board
-esp32.menubar.device.esp32s3Cam: ESP32S3 CAM
-
-esp32.menubar.device.m5stack: M5Stack
-esp32.menubar.device.atomS3rCam: AtomS3R CAM
-
-esp32.menubar.device.micropythonFirmware: 'Restore {name} custom firmware...'
-esp32.menubar.device.downloadMicropythonFirmware: Download MicroPython firmware
+aiotbit.blocks.ai: AI
+aiotbit.blocks.magneticForce: magnetic force %1
+aiotbit.blocks.strength: strength
+aiotbit.blocks.compassHeading: compass heading
+aiotbit.blocks.calibrateCompass: calibrate compass
+aiotbit.blocks.acceleration: acceleration %1
+aiotbit.blocks.gyroscope: gyroscope %1
+aiotbit.blocks.rotation: rotation %1
+aiotbit.blocks.rotationPitch: pitch
+aiotbit.blocks.rotationRoll: roll
+aiotbit.blocks.rotationYaw: yaw
+aiotbit.blocks.gesture: is %1 gesture?
+aiotbit.blocks.gestureShake: shake
+aiotbit.blocks.gestureLedsUp: leds up
+aiotbit.blocks.gestureLedsDown: leds down
+aiotbit.blocks.gestureScreenUp: screen up
+aiotbit.blocks.gestureScreenDown: screen down
+aiotbit.blocks.gestureTiltLeft: tilt left
+aiotbit.blocks.gestureTiltRight: tilt right
+aiotbit.blocks.gestureFreeFall: free fall
+aiotbit.blocks.gesture3g: 3g
+aiotbit.blocks.gesture6g: 6g
+aiotbit.blocks.gesture8g: 8g
+aiotbit.blocks.environmentTemperature: environment temperature (°C)
+aiotbit.blocks.environmentHumidity: environment humidity (%)
+aiotbit.blocks.environmentLight: environment light intensity
+aiotbit.blocks.display: display
+aiotbit.blocks.screenOrientation: init screen orientation %1
+aiotbit.blocks.orientUp: up
+aiotbit.blocks.orientDown: down
+aiotbit.blocks.orientLeft: left
+aiotbit.blocks.orientRight: right
+aiotbit.blocks.screenBrightness: set screen brightness to %1%
+aiotbit.blocks.cameraPreview: camera preview %1
+aiotbit.blocks.previewShow: show
+aiotbit.blocks.previewClose: close
+aiotbit.blocks.screenBackground: show background color %1
+aiotbit.blocks.screenClear: clear screen
+aiotbit.blocks.displayImage: display TF image %3 at x:%1 y:%2
+aiotbit.blocks.capturePhoto: take photo save to TF card %1
+aiotbit.blocks.drawText: write %3 at x:%1 y:%2 color %4
+aiotbit.blocks.drawTextLine: write %2 at line %1 color %3
+aiotbit.blocks.drawDot: draw pixel at x:%1 y:%2 color %3
+aiotbit.blocks.setLineWidth: set line width to %1
+aiotbit.blocks.drawLine: draw line from x1:%1 y1:%2 to x2:%3 y2:%4 color %5
+aiotbit.blocks.drawRect: draw rectangle at x:%1 y:%2 width %3 height %4 color %5
+aiotbit.blocks.drawCircle: draw circle at x:%1 y:%2 radius %3 color %4
+aiotbit.blocks.fillRect: fill rectangle at x:%1 y:%2 width %3 height %4 color %5
+aiotbit.blocks.fillCircle: fill circle at x:%1 y:%2 radius %3 color %4
+aiotbit.blocks.setLeds: set LED %1 to color %2 brightness %3
+aiotbit.blocks.closeLeds: turn off LED %1
+aiotbit.blocks.ledAll: all
 
 esp32.blocks.wait: wait %1 milliseconds
 esp32.blocks.break: break

@@ -1,8 +1,9 @@
-import { translate, themeColors } from '@blockcode/core';
+import { themeColors, translate } from '@blockcode/core';
+
 import { getBoardPins } from './pins';
 
-export default (boardType, i) => {
-  const pins = getBoardPins(boardType);
+export default (i) => {
+  const pins = getBoardPins();
 
   return {
     id: 'serial',

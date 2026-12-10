@@ -1,15 +1,14 @@
 import './l10n';
 
-import { svgAsDataUri } from '@blockcode/utils';
-import { ScratchBlocks, blocksTab, codeReviewTab } from '@blockcode/blocks';
+import { blocksTab, codeReviewTab, ScratchBlocks } from '@blockcode/blocks';
 import { terminalTab } from '@blockcode/code';
+import { Text } from '@blockcode/core';
+import { svgAsDataUri } from '@blockcode/utils';
 
-import { ESP32BlocksEditor } from './components/blocks-editor/blocks-editor';
 import { DownloadLabel } from './components/bar-items/download-label';
+import { ESP32BlocksEditor } from './components/blocks-editor/blocks-editor';
 import { DeviceIcon } from './components/device-menu/device-icon';
-import { DeviceLabel } from './components/device-menu/device-label';
 import { DeviceMenu } from './components/device-menu/device-menu';
-import { ESP32Boards } from './lib/boards';
 import { defaultProject } from './lib/default-project';
 
 export default {
@@ -21,9 +20,6 @@ export default {
     return {
       files,
       assets,
-      meta: {
-        boardType: meta.boardType ?? ESP32Boards.ESP32,
-      },
     };
   },
 
@@ -68,7 +64,12 @@ export default {
     },
     {
       icon: <DeviceIcon />,
-      label: <DeviceLabel />,
+      label: (
+        <Text
+          id="aiotbit.menubar.device"
+          defaultMessage="aiot:bit"
+        />
+      ),
       Menu: DeviceMenu,
     },
   ],

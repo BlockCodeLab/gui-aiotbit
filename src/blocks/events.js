@@ -1,26 +1,6 @@
-import { translate, themeColors } from '@blockcode/core';
-import { ESP32Boards } from '../lib/boards';
+import { themeColors, translate } from '@blockcode/core';
 
-export default (boardType, i) => {
-  let boardName = translate('esp32.menubar.device.esp32', 'ESP32');
-  switch (boardType) {
-    case ESP32Boards.ESP32S3:
-      boardName = translate('esp32.menubar.device.esp32s3', 'ESP32-S3');
-      break;
-    case ESP32Boards.ESP32C3:
-      boardName = translate('esp32.menubar.device.esp32c3', 'ESP32-C3');
-      break;
-    case ESP32Boards.ESP32_IOT_BOARD:
-      boardName = translate('esp32.menubar.device.esp32IotBoard', 'ESP32 IOT Board');
-      break;
-    case ESP32Boards.ESP32S3_CAM:
-      boardName = translate('esp32.menubar.device.esp32s3Cam', 'ESP32S3 CAM');
-      break;
-    case ESP32Boards.ATOMS3R_CAM:
-      boardName = translate('esp32.menubar.device.atomS3rCam', 'AtomS3R CAM');
-      break;
-  }
-
+export default (i) => {
   const timerIds = ['1', '2', '3', '4'];
 
   return {
@@ -34,7 +14,9 @@ export default (boardType, i) => {
       {
         // 开始
         id: 'whenstart',
-        text: translate('esp32.blocks.whenstart', 'when {name} start', { name: boardName }),
+        text: translate('esp32.blocks.whenstart', 'when {name} start', {
+          name: translate('aiotbit.menubar.device', 'aiot:bit'),
+        }),
         hat: true,
         mpy(block) {
           let branchCode = this.statementToCode(block) || this.PASS;

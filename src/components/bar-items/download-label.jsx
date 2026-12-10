@@ -1,23 +1,24 @@
-import { useCallback } from 'preact/hooks';
-import { useComputed } from '@preact/signals';
-import { nanoid, sleepMs, classNames } from '@blockcode/utils';
+import { MPYUtils } from '@blockcode/board';
 import {
+  delAlert,
+  Dropdown,
+  logger,
+  setAlert,
+  setAppState,
+  Text,
+  translate,
   useAppContext,
   useProjectContext,
-  setAppState,
-  setAlert,
-  delAlert,
-  translate,
-  logger,
-  Text,
-  Dropdown,
 } from '@blockcode/core';
-import { MPYUtils } from '@blockcode/board';
-import { ESP32Boards } from '../../lib/boards';
+import { classNames, nanoid, sleepMs } from '@blockcode/utils';
+import { useComputed } from '@preact/signals';
+import { useCallback } from 'preact/hooks';
+
 import { downloadProgram } from '../../lib/download-program';
-import styles from './download-label.module.css';
-import downloadIcon from './icon-download.svg';
 import deviceFilters from '../device-menu/device-filters.yaml';
+import downloadIcon from './icon-download.svg';
+
+import styles from './download-label.module.css';
 
 const errorAlert = (err, id) => {
   if (err.name === 'NotFoundError') {
@@ -33,11 +34,9 @@ const errorAlert = (err, id) => {
 export function DownloadLabel({ className, menuClassName, itemClassName }) {
   const { appState } = useAppContext();
 
-  const { meta, file, assets } = useProjectContext();
+  const { name, file, assets } = useProjectContext();
 
   const device = useComputed(() => appState.value?.device);
-
-  const lastBLEDevice = useComputed(() => appState.value?.lastBLEDevice);
 
   const deviceAlertId = useComputed(() => appState.value?.deviceAlertId);
 
@@ -48,11 +47,14 @@ export function DownloadLabel({ className, menuClassName, itemClassName }) {
     const alertId = nanoid();
     setAppState({
       deviceAlertId: alertId,
-      lastBLEDevice: device.value.type === 'ble' ? device.value : null,
+      lastDevice: device.value,
     });
-    await downloadProgram(alertId, device.value, file.value, assets.value);
+    await downloadProgram(alertId, device.value, name.value, file.value, assets.value);
 
-    setAppState('deviceAlertId', null);
+    setAppState({
+      device: null,
+      deviceAlertId: null,
+    });
   }, []);
 
   const connectDevice = useCallback(async (newDevice) => {
@@ -66,7 +68,7 @@ export function DownloadLabel({ className, menuClassName, itemClassName }) {
       if (err) {
         errorAlert(err, deviceAlertId.value);
         logger.warn(translate('gui.logs.disconnected', 'Device disconnected') + ': ' + err.message);
-        setAppState('lastBLEDevice', null);
+        setAppState('lastDevice', null);
       }
       setAppState({
         device: null,
@@ -110,7 +112,7 @@ export function DownloadLabel({ className, menuClassName, itemClassName }) {
       await connectDevice(newDevice);
       setAlert('connected', { id: alertId }, 1000);
       logger.success(translate('gui.logs.connectedType', 'Device connected with {type}', { type: 'BLE' }));
-      setAppState('lastBLEDevice', null);
+      setAppState('lastDevice', null);
     } catch (err) {
       errorAlert(err, alertId);
     }
@@ -118,7 +120,7 @@ export function DownloadLabel({ className, menuClassName, itemClassName }) {
     handleDownload();
   }, []);
 
-  return ![ESP32Boards.ESP32_IOT_BOARD, ESP32Boards.ESP32S3_CAM].includes(meta.value.boardType) || device.value ? (
+  return device.value ? (
     <label
       disabled={deviceAlertId.value}
       className={className}

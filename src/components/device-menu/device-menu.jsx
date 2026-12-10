@@ -1,16 +1,23 @@
-import { useCallback, useEffect } from 'preact/hooks';
-import { useComputed } from '@preact/signals';
-import { classNames, sleepMs, nanoid } from '@blockcode/utils';
-import { useAppContext, useProjectContext, setAlert, delAlert, setAppState, translate, logger } from '@blockcode/core';
 import { MPYUtils } from '@blockcode/board';
-import { ESP32Boards } from '../../lib/boards';
+import {
+  delAlert,
+  logger,
+  MenuItem,
+  MenuSection,
+  setAlert,
+  setAppState,
+  Text,
+  translate,
+  useAppContext,
+  useProjectContext,
+} from '@blockcode/core';
+import { nanoid, sleepMs } from '@blockcode/utils';
+import { useComputed } from '@preact/signals';
+import { useCallback, useEffect } from 'preact/hooks';
+
 import { downloadProgram } from '../../lib/download-program';
 import deviceFilters from './device-filters.yaml';
-
-import { Text, MenuSection, MenuItem } from '@blockcode/core';
-import { BoardsSection } from './boards-section';
 import { FirmwareSection } from './firmware-section';
-import styles from './device-menu.module.css';
 
 const errorAlert = (err, id) => {
   if (err.name === 'NotFoundError') {
@@ -26,11 +33,11 @@ const errorAlert = (err, id) => {
 export function DeviceMenu({ itemClassName }) {
   const { appState } = useAppContext();
 
-  const { meta, file, assets } = useProjectContext();
+  const { name, file, assets } = useProjectContext();
 
   const device = useComputed(() => appState.value?.device);
 
-  const lastBLEDevice = useComputed(() => appState.value?.lastBLEDevice);
+  const lastDevice = useComputed(() => appState.value?.lastDevice);
 
   const deviceAlertId = useComputed(() => appState.value?.deviceAlertId);
 
@@ -45,7 +52,7 @@ export function DeviceMenu({ itemClassName }) {
       if (err) {
         errorAlert(err, deviceAlertId.value);
         logger.warn(translate('gui.logs.disconnected', 'Device disconnected') + ': ' + err.message);
-        setAppState('lastBLEDevice', null);
+        setAppState('lastDevice', null);
       }
       setAppState({
         device: null,
@@ -73,7 +80,7 @@ export function DeviceMenu({ itemClassName }) {
       connectDevice(newDevice);
       setAlert('connected', { id: alertId }, 1000);
       logger.success(translate('gui.logs.connectedType', 'Device connected with {type}', { type: 'USB' }));
-      setAppState('lastBLEDevice', null);
+      setAppState('lastDevice', null);
     } catch (err) {
       errorAlert(err, alertId);
     }
@@ -88,7 +95,7 @@ export function DeviceMenu({ itemClassName }) {
       connectDevice(newDevice);
       setAlert('connected', { id: alertId }, 1000);
       logger.success(translate('gui.logs.connectedType', 'Device connected with {type}', { type: 'BLE' }));
-      setAppState('lastBLEDevice', null);
+      setAppState('lastDevice', null);
     } catch (err) {
       errorAlert(err, alertId);
     }
@@ -101,38 +108,45 @@ export function DeviceMenu({ itemClassName }) {
     const alertId = nanoid();
     setAppState({
       deviceAlertId: alertId,
-      lastBLEDevice: device.value.type === 'ble' ? device.value : null,
+      lastDevice: device.value,
     });
-    await downloadProgram(alertId, device.value, file.value, assets.value);
+    await downloadProgram(alertId, device.value, name.value, file.value, assets.value);
 
-    setAppState('deviceAlertId', null);
+    setAppState({
+      device: null,
+      deviceAlertId: null,
+    });
   }, []);
 
   const handleDisconnect = useCallback(() => {
     if (deviceAlertId.value) return;
     device.value?.disconnect();
-    setAppState('lastBLEDevice', null);
+    setAppState('lastDevice', null);
     logger.warn(translate('gui.logs.disconnected', 'Device disconnected'));
   }, []);
 
-  const handleReset = useCallback(() => {
+  const handleReset = useCallback(async () => {
     if (!device.value) return;
     if (deviceAlertId.value) return;
-    if (device.value.type === 'ble') {
-      setAppState('lastBLEDevice', device.value);
-    }
-    device.value.reset();
+    setAppState('lastDevice', device.value);
+    await device.value.hardReset();
+    device.value.disconnect();
+    setAppState({
+      device: null,
+      deviceAlertId: null,
+    });
     setAlert('reseting', 1000);
   }, []);
 
   useEffect(async () => {
     if (device.value) return;
-    if (lastBLEDevice.value && lastBLEDevice.value.type === 'ble' && !lastBLEDevice.value.connected) {
+    if (lastDevice.value) {
       const alertId = setAlert('reconnecting');
       setAppState('deviceAlertId', alertId);
+      await sleepMs(1000);
       try {
-        await lastBLEDevice.value.connect();
-        await connectDevice(lastBLEDevice.value);
+        await lastDevice.value.reconnect(lastDevice.value.deviceInfo);
+        await connectDevice(lastDevice.value);
         logger.success(translate('gui.logs.reconnected', 'Device reconnected'));
       } catch (err) {
         errorAlert(err, alertId);
@@ -148,7 +162,7 @@ export function DeviceMenu({ itemClassName }) {
     <>
       <MenuSection disabled={deviceAlertId.value || !device.value}>
         <MenuItem
-          className={classNames(itemClassName, styles.blankCheckItem)}
+          className={itemClassName}
           label={
             <Text
               id="gui.menubar.device.download"
@@ -163,7 +177,7 @@ export function DeviceMenu({ itemClassName }) {
         {device.value ? (
           <>
             <MenuItem
-              className={classNames(itemClassName, styles.blankCheckItem)}
+              className={itemClassName}
               label={
                 <Text
                   id="gui.menubar.device.disconnect"
@@ -173,7 +187,7 @@ export function DeviceMenu({ itemClassName }) {
               onClick={handleDisconnect}
             />
             <MenuItem
-              className={classNames(itemClassName, styles.blankCheckItem)}
+              className={itemClassName}
               label={
                 <Text
                   id="gui.menubar.device.reset"
@@ -186,7 +200,7 @@ export function DeviceMenu({ itemClassName }) {
         ) : (
           <>
             <MenuItem
-              className={classNames(itemClassName, styles.blankCheckItem)}
+              className={itemClassName}
               label={
                 <Text
                   id="gui.menubar.device.connectUsb"
@@ -195,26 +209,19 @@ export function DeviceMenu({ itemClassName }) {
               }
               onClick={handleConnectUSB}
             />
-            {[ESP32Boards.ESP32_IOT_BOARD, ESP32Boards.ESP32S3_CAM].includes(meta.value.boardType) && (
-              <MenuItem
-                className={classNames(itemClassName, styles.blankCheckItem)}
-                label={
-                  <Text
-                    id="gui.menubar.device.connectBle"
-                    defaultMessage="Connect device with Bluetooth (BLE)..."
-                  />
-                }
-                onClick={handleConnectBLE}
-              />
-            )}
+            <MenuItem
+              className={itemClassName}
+              label={
+                <Text
+                  id="gui.menubar.device.connectBle"
+                  defaultMessage="Connect device with Bluetooth (BLE)..."
+                />
+              }
+              onClick={handleConnectBLE}
+            />
           </>
         )}
       </MenuSection>
-
-      <BoardsSection
-        disabled={deviceAlertId.value}
-        itemClassName={itemClassName}
-      />
 
       <FirmwareSection
         disabled={deviceAlertId.value}

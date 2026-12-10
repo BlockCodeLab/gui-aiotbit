@@ -1,8 +1,10 @@
 import { basename, extname } from 'node:path';
+
+import { BlocksEditor, MicroPythonGenerator } from '@blockcode/blocks';
+import { setMeta, useAppContext, useProjectContext } from '@blockcode/core';
 import { useCallback, useEffect } from 'preact/hooks';
-import { useAppContext, useProjectContext, setMeta } from '@blockcode/core';
-import { MicroPythonGenerator, BlocksEditor } from '@blockcode/blocks';
-import { ESP32Generator, buildBlocks } from '../../blocks/blocks';
+
+import { buildBlocks, ESP32Generator } from '../../blocks/blocks';
 import { getBoardPins } from '../../blocks/pins';
 import { extensionTags } from './extension-tags';
 
@@ -16,15 +18,13 @@ const handleExtensionsFilter = () => ['device', 'data', 'ai'];
 export function ESP32BlocksEditor() {
   const { splashVisible, tabIndex } = useAppContext();
 
-  const { meta } = useProjectContext();
-
   useEffect(() => {
-    setMeta('boardPins', getBoardPins(meta.value.boardType));
-  }, [splashVisible.value, meta.value.boardType]);
+    setMeta('boardPins', getBoardPins());
+  }, [splashVisible.value]);
 
   const handleBuildinExtensions = useCallback(() => {
-    return buildBlocks(meta.value.boardType, meta.value.classicEvents);
-  }, [meta.value.boardType, meta.value.classicEvents]);
+    return buildBlocks();
+  }, []);
 
   const handleDefinitions = useCallback((name, define, resources, index) => {
     // 保留原有的定义

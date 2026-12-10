@@ -1,18 +1,61 @@
-esp32.menubar.device: ESP32
-esp32.menubar.device.esp32: ESP32
-esp32.menubar.device.esp32s3: ESP32-S3
-esp32.menubar.device.esp32c3: ESP32-C3
-esp32.menubar.device.esp32c6: ESP32-C6
+aiotbit.menubar.device: 智联板
+aiotbit.menubar.device.firmware: 烧录 {name} v{version} 固件…
+aiotbit.menubar.device.caching: 正在缓存 {name} 最新固件…
+aiotbit.menubar.device.firmware.aiotbit: 智联板
+aiotbit.menubar.device.firmware.xiaozhi: 小智
 
-esp32.menubar.device.nulllab: NULLLAB
-esp32.menubar.device.esp32IotBoard: ESP32 IOT Board
-esp32.menubar.device.esp32s3Cam: ESP32S3 CAM
-
-esp32.menubar.device.m5stack: M5Stack
-esp32.menubar.device.atomS3rCam: AtomS3R CAM
-
-esp32.menubar.device.micropythonFirmware: 烧录 {name} 自制固件…
-esp32.menubar.device.downloadMicropythonFirmware: 下载 MicroPython 固件
+aiotbit.blocks.ai: AI
+aiotbit.blocks.magneticForce: 磁力%1
+aiotbit.blocks.strength: 强度
+aiotbit.blocks.compassHeading: 指南针朝向
+aiotbit.blocks.calibrateCompass: 校准指南针
+aiotbit.blocks.acceleration: 加速度%1
+aiotbit.blocks.gyroscope: 陀螺仪%1
+aiotbit.blocks.rotation: 旋转%1
+aiotbit.blocks.rotationPitch: 俯仰
+aiotbit.blocks.rotationRoll: 横滚
+aiotbit.blocks.rotationYaw: 偏航
+aiotbit.blocks.gesture: '%1手势？'
+aiotbit.blocks.gestureShake: 震动
+aiotbit.blocks.gestureLedsUp: LED 朝上
+aiotbit.blocks.gestureLedsDown: LED 朝下
+aiotbit.blocks.gestureScreenUp: 屏幕朝上
+aiotbit.blocks.gestureScreenDown: 屏幕朝下
+aiotbit.blocks.gestureTiltLeft: 向左倾斜
+aiotbit.blocks.gestureTiltRight: 向右倾斜
+aiotbit.blocks.gestureFreeFall: 自由落体
+aiotbit.blocks.gesture3g: 3g
+aiotbit.blocks.gesture6g: 6g
+aiotbit.blocks.gesture8g: 8g
+aiotbit.blocks.environmentTemperature: 环境温度（°C）
+aiotbit.blocks.environmentHumidity: 环境湿度（%）
+aiotbit.blocks.environmentLight: 环境光强度
+aiotbit.blocks.display: 显示
+aiotbit.blocks.screenOrientation: 初始化屏幕方向 %1
+aiotbit.blocks.orientUp: 上
+aiotbit.blocks.orientDown: 下
+aiotbit.blocks.orientLeft: 左
+aiotbit.blocks.orientRight: 右
+aiotbit.blocks.screenBrightness: 将屏幕亮度设为 %1%
+aiotbit.blocks.cameraPreview: 摄像头画面 %1
+aiotbit.blocks.previewShow: 显示
+aiotbit.blocks.previewClose: 关闭
+aiotbit.blocks.screenBackground: 显示纯色背景 %1
+aiotbit.blocks.screenClear: 清除屏幕
+aiotbit.blocks.displayImage: 在 x:%1 y:%2 显示TF卡图片 %3
+aiotbit.blocks.capturePhoto: 拍照存储到TF卡 %1
+aiotbit.blocks.drawText: 在 x:%1 y:%2 书写 %3 颜色 %4
+aiotbit.blocks.drawTextLine: 在第 %1 行书写 %2 颜色 %3
+aiotbit.blocks.drawDot: 在 x:%1 y:%2 画颜色 %3 的点
+aiotbit.blocks.setLineWidth: 将画线宽设为 %1
+aiotbit.blocks.drawLine: 从 x1:%1 y1:%2 到 x2:%3 y2:%4 画颜色 %5 的线
+aiotbit.blocks.drawRect: 在 x:%1 y:%2 画宽:%3 高:%4 颜色 %5 的矩形
+aiotbit.blocks.drawCircle: 在 x:%1 y:%2 画半径:%3 颜色 %4 的圆
+aiotbit.blocks.fillRect: 填充 x:%1 y:%2 宽:%3 高:%4 颜色 %5 的矩形
+aiotbit.blocks.fillCircle: 填充 x:%1 y:%2 半径:%3 颜色 %4 的圆
+aiotbit.blocks.setLeds: 将第 %1 个灯设为颜色 %2 亮度 %3
+aiotbit.blocks.closeLeds: 关闭第 %1 个灯
+aiotbit.blocks.ledAll: 所有
 
 esp32.blocks.wait: 等待 %1 毫秒
 esp32.blocks.break: 跳出重复执行

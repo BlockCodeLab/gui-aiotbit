@@ -1,6 +1,6 @@
 {
-  "name": "@blockcode/gui-esp32",
-  "version": "0.3.1",
+  "name": "@blockcode/gui-aiotbit",
+  "version": "0.1.0",
   "private": "true",
   "type": "module",
   "module": "dist/index.js",
@@ -21,11 +21,11 @@
     "playground-build": "git+https://github.com/BlockCodeLab/playground-build.git"
   },
   "firmwares": {
-    "iotboard": {
-      "download": "https://firmware.blockcode.fun/iot_board"
+    "aiotbit": {
+      "download": "https://firmware.blockcode.fun/aiotbit"
     },
-    "esp32s3cam": {
-      "download": "https://firmware.blockcode.fun/esp32s3_cam"
+    "xiaozhi": {
+      "download": "https://firmware.blockcode.fun/aiotbit_xiaozhi"
     }
   }
 }

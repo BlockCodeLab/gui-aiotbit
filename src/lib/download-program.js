@@ -1,5 +1,5 @@
-import { setAlert, delAlert, translate, logger } from '@blockcode/core';
 import { MPYUtils } from '@blockcode/board';
+import { delAlert, logger, setAlert, translate } from '@blockcode/core';
 
 const downloadingAlert = (id, progress) => {
   if (progress < 100) {
@@ -10,7 +10,7 @@ const downloadingAlert = (id, progress) => {
   }
 };
 
-export const downloadProgram = async (id, device, mainFile, assetFiles) => {
+export const downloadProgram = async (id, device, name, mainFile, assetFiles) => {
   downloadingAlert(id, 0);
   logger.log(translate('gui.logs.downloading', 'Downloading...'));
 
@@ -19,11 +19,18 @@ export const downloadProgram = async (id, device, mainFile, assetFiles) => {
     filename: file.id,
   }));
 
+  let fname = mainFile.id;
+  if (!mainFile.id.endsWith('.py')) {
+    fname += '.py';
+  }
+
   try {
     // 开始下载
     await MPYUtils.write(device, projectFiles, downloadingAlert.bind(null, id));
+    await MPYUtils.launcher(device, fname, name);
+    await device.hardReset();
+    device.disconnect();
     logger.success(translate('gui.logs.downloaded', 'Download completed'));
-    device.reset();
   } catch (err) {
     setAlert('downloadError', { id }, 1000);
     logger.error(translate('gui.logs.downloadError', 'Download failed') + ': ' + err.message);
