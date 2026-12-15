@@ -18,45 +18,8 @@ const gestureConditions = {
   '8g': '(x * x + y * y + z * z) ** 0.5 > 8',
 };
 
-// 姿态传感器辅助函数：确保已初始化并读取一次最新数据
-const imuHelper = [
-  'def _imu():',
-  '    if boarddev.posture is None:',
-  '        boarddev.posture_init()',
-  '    p = boarddev.posture',
-  '    if p is not None:',
-  '        p.update()',
-  '    return p',
-].join('\n');
-
-// 环境传感器辅助函数：确保已初始化
-const envHelper = [
-  'def _env():',
-  '    if boarddev.sensor is None:',
-  '        boarddev.sensor_init()',
-  '    return boarddev.sensor',
-].join('\n');
-
-// 航向辅助函数：磁力计未校准则先校准
-const headingHelper = [
-  'def _heading():',
-  '    p = _imu()',
-  '    if p is not None and not p.is_calibrated():',
-  '        p.calibrate(20000, 20)',
-  '    return p.get_heading() if p is not None else 0',
-].join('\n');
-
 export default (i) => {
   const pins = getBoardPins();
-
-  const useImu = (defs) => {
-    defs['import_boarddev'] = 'import boarddev';
-    defs['helper_imu'] = imuHelper;
-  };
-  const useEnv = (defs) => {
-    defs['import_boarddev'] = 'import boarddev';
-    defs['helper_env'] = envHelper;
-  };
 
   return {
     id: 'sensing',
@@ -108,16 +71,15 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          useImu(defs);
           const option = args.MAGNETIC_OPTION || 'x';
           if (option === 'strength') {
             return [
-              '(lambda a: (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) ** 0.5)(_imu().get_mag())',
+              '(lambda a: (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) ** 0.5)(aiotbit.imu().get_mag())',
               this.ORDER_FUNCTION_CALL,
             ];
           }
           const index = { x: 0, y: 1, z: 2 }[option] ?? 0;
-          return [`_imu().get_mag()[${index}]`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.imu().get_mag()[${index}]`, this.ORDER_FUNCTION_CALL];
         },
         emu(_, args) {
           const option = args.MAGNETIC_OPTION || 'x';
@@ -130,10 +92,7 @@ export default (i) => {
         text: translate('aiotbit.blocks.compassHeading', 'compass heading'),
         output: 'number',
         mpy(_, args, defs) {
-          defs['import_boarddev'] = 'import boarddev';
-          defs['helper_imu'] = imuHelper;
-          defs['helper_heading'] = headingHelper;
-          return ['_heading()', this.ORDER_FUNCTION_CALL];
+          return ['aiotbit.heading()', this.ORDER_FUNCTION_CALL];
         },
         emu() {
           return [`runtime.getData('heading', 0)`, this.ORDER_FUNCTION_CALL];
@@ -144,8 +103,7 @@ export default (i) => {
         id: 'calibrateCompass',
         text: translate('aiotbit.blocks.calibrateCompass', 'calibrate compass'),
         mpy(_, args, defs) {
-          useImu(defs);
-          return '_imu().calibrate(20000, 20)\n';
+          return 'aiotbit.imu().calibrate(20000, 20)\n';
         },
       },
       '---',
@@ -160,16 +118,15 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          useImu(defs);
           const option = args.XYZ_OPTION || 'x';
           if (option === 'strength') {
             return [
-              '(lambda a: (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) ** 0.5)(_imu().get_accel())',
+              '(lambda a: (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) ** 0.5)(aiotbit.imu().get_accel())',
               this.ORDER_FUNCTION_CALL,
             ];
           }
           const index = { x: 0, y: 1, z: 2 }[option] ?? 0;
-          return [`_imu().get_accel()[${index}]`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.imu().get_accel()[${index}]`, this.ORDER_FUNCTION_CALL];
         },
         emu(_, args) {
           const option = args.XYZ_OPTION || 'x';
@@ -192,10 +149,9 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          useImu(defs);
           const option = args.XYZ_OPTION || 'x';
           const index = { x: 0, y: 1, z: 2 }[option] ?? 0;
-          return [`_imu().get_gyro()[${index}]`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.imu().get_gyro()[${index}]`, this.ORDER_FUNCTION_CALL];
         },
         emu(_, args) {
           const option = args.XYZ_OPTION || 'x';
@@ -217,13 +173,12 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          useImu(defs);
           const option = args.ROTATE_OPTION || 'pitch';
-          let code = '_imu().get_pitch_roll_deg()[0]';
+          let code = 'aiotbit.imu().get_pitch_roll_deg()[0]';
           if (option === 'roll') {
-            code = '_imu().get_pitch_roll_deg()[1]';
+            code = 'aiotbit.imu().get_pitch_roll_deg()[1]';
           } else if (option === 'yaw') {
-            code = '_imu().get_yaw_deg()';
+            code = 'aiotbit.imu().get_yaw_deg()';
           }
           return [code, this.ORDER_FUNCTION_CALL];
         },
@@ -255,10 +210,9 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          useImu(defs);
           const option = args.OPTION || 'shake';
           const cond = gestureConditions[option] || gestureConditions.shake;
-          return [`((lambda x, y, z: ${cond})(*_imu().get_accel()))`, this.ORDER_FUNCTION_CALL];
+          return [`((lambda x, y, z: ${cond})(*aiotbit.imu().get_accel()))`, this.ORDER_FUNCTION_CALL];
         },
         emu(_, args) {
           const option = args.OPTION || 'shake';
@@ -272,8 +226,7 @@ export default (i) => {
         text: translate('aiotbit.blocks.environmentTemperature', 'environment temperature (°C)'),
         output: 'number',
         mpy(_, args, defs) {
-          useEnv(defs);
-          return ['_env().temperature', this.ORDER_FUNCTION_CALL];
+          return ['aiotbit.env().temperature', this.ORDER_FUNCTION_CALL];
         },
         emu() {
           return [`runtime.getData('environment-temperature', 0)`, this.ORDER_FUNCTION_CALL];
@@ -285,8 +238,7 @@ export default (i) => {
         text: translate('aiotbit.blocks.environmentHumidity', 'environment humidity (%)'),
         output: 'number',
         mpy(_, args, defs) {
-          useEnv(defs);
-          return ['_env().humidity', this.ORDER_FUNCTION_CALL];
+          return ['aiotbit.env().humidity', this.ORDER_FUNCTION_CALL];
         },
         emu() {
           return [`runtime.getData('environment-humidity', 0)`, this.ORDER_FUNCTION_CALL];
@@ -298,8 +250,7 @@ export default (i) => {
         text: translate('aiotbit.blocks.environmentLight', 'environment light intensity'),
         output: 'number',
         mpy(_, args, defs) {
-          useEnv(defs);
-          return ['_env().als', this.ORDER_FUNCTION_CALL];
+          return ['aiotbit.env().als', this.ORDER_FUNCTION_CALL];
         },
         emu() {
           return [`runtime.getData('environment-light', 0)`, this.ORDER_FUNCTION_CALL];

@@ -60,6 +60,32 @@ aiotbit.blocks.soundPlay: 播放TF卡音频 %1
 aiotbit.blocks.soundPlayWait: 播放TF卡音频 %1 并等待
 aiotbit.blocks.soundStop: 停止播放TF卡音频
 aiotbit.blocks.soundRecord: 录制 %1 秒音频保存到TF卡 %2
+aiotbit.blocks.aiMode: 将AI模式设为 %1
+aiotbit.blocks.aiFace: 人脸检测
+aiotbit.blocks.aiCatDog: 猫咪检测
+aiotbit.blocks.aiQrcode: 二维码识别
+aiotbit.blocks.aiEdge: 边缘检测
+aiotbit.blocks.aiLine: 直线检测
+aiotbit.blocks.aiCircle: 圆检测
+aiotbit.blocks.aiRect: 矩形检测
+aiotbit.blocks.aiOff: 关闭
+aiotbit.blocks.aiSay: 语音合成 %1
+aiotbit.blocks.aiNumSpeech: 数值 %1 语音
+aiotbit.blocks.aiOnDetect: 当AI检测/识别到时
+aiotbit.blocks.aiQrcodeValue: 识别到二维码值
+aiotbit.blocks.aiLineCount: 检测到直线数量
+aiotbit.blocks.aiLineValue: 第 %1 条直线的 %2
+aiotbit.blocks.aiFaceCount: 检测到人脸数量
+aiotbit.blocks.aiFaceValue: 第 %1 个人脸的 %2
+aiotbit.blocks.aiCatCount: 检测到猫数量
+aiotbit.blocks.aiCatValue: 第 %1 只猫的 %2
+aiotbit.blocks.aiBoxWidth: 宽
+aiotbit.blocks.aiBoxHeight: 高
+aiotbit.blocks.aiDetected: AI检测/识别到？
+aiotbit.blocks.speechWakeStart: 开启语音识别唤醒，唤醒后等待 %1 秒
+aiotbit.blocks.speechWakeClose: 关闭语音识别唤醒
+aiotbit.blocks.speechWakeNow: 唤醒语音识别 %1 秒
+aiotbit.blocks.speechOnKeyword: 当语音识别到 %1
 
 esp32.blocks.wait: 等待 %1 毫秒
 esp32.blocks.break: 跳出重复执行

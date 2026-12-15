@@ -60,6 +60,32 @@ aiotbit.blocks.soundPlay: start TF card sound %1
 aiotbit.blocks.soundPlayWait: play TF card sound %1 until done
 aiotbit.blocks.soundStop: stop playing TF card sound
 aiotbit.blocks.soundRecord: record %1 seconds sound save to TF card %2
+aiotbit.blocks.aiMode: set AI mode to %1
+aiotbit.blocks.aiFace: face detection
+aiotbit.blocks.aiCatDog: cat detection
+aiotbit.blocks.aiQrcode: QR code recognition
+aiotbit.blocks.aiEdge: edge detection
+aiotbit.blocks.aiLine: line detection
+aiotbit.blocks.aiCircle: circle detection
+aiotbit.blocks.aiRect: rectangle detection
+aiotbit.blocks.aiOff: 'off'
+aiotbit.blocks.aiSay: speak %1
+aiotbit.blocks.aiNumSpeech: number %1 in speech
+aiotbit.blocks.aiOnDetect: when AI detected or recognized
+aiotbit.blocks.aiQrcodeValue: QR code value
+aiotbit.blocks.aiLineCount: number of lines detected
+aiotbit.blocks.aiLineValue: line %1 of %2
+aiotbit.blocks.aiFaceCount: number of faces detected
+aiotbit.blocks.aiFaceValue: face %1 of %2
+aiotbit.blocks.aiCatCount: number of cats detected
+aiotbit.blocks.aiCatValue: cat %1 of %2
+aiotbit.blocks.aiBoxWidth: width
+aiotbit.blocks.aiBoxHeight: height
+aiotbit.blocks.aiDetected: AI detected or recognized?
+aiotbit.blocks.speechWakeStart: enable voice wake word, awake for %1 seconds
+aiotbit.blocks.speechWakeClose: disable voice wake word
+aiotbit.blocks.speechWakeNow: wake voice recognition for %1 seconds
+aiotbit.blocks.speechOnKeyword: when speech recognized %1
 
 esp32.blocks.wait: wait %1 milliseconds
 esp32.blocks.break: break

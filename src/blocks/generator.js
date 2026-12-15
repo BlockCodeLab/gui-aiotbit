@@ -4,6 +4,6 @@ const GENERATOR_COMMENT = '# Generate by BlockCode\n';
 
 export class ESP32Generator extends MicroPythonGenerator {
   finish(code) {
-    return GENERATOR_COMMENT + super.finish(code);
+    return GENERATOR_COMMENT + 'import aiotbit\n' + super.finish(code);
   }
 }
