@@ -9,11 +9,11 @@ import { DownloadLabel } from './components/bar-items/download-label';
 import { ESP32BlocksEditor } from './components/blocks-editor/blocks-editor';
 import { DeviceIcon } from './components/device-menu/device-icon';
 import { DeviceMenu } from './components/device-menu/device-menu';
-import { defaultProject } from './lib/default-project';
+import { createDefaultProject } from './lib/default-project';
 
 export default {
   onNew() {
-    return defaultProject;
+    return createDefaultProject();
   },
 
   onSave(files, assets, meta) {
