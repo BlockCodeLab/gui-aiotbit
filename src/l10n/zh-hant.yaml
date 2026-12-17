@@ -75,10 +75,10 @@ aiotbit.blocks.aiOnDetect: 當AI檢測/識別到時
 aiotbit.blocks.aiQrcodeValue: 識別到二維碼值
 aiotbit.blocks.aiLineCount: 檢測到直線數量
 aiotbit.blocks.aiLineValue: 第 %1 條直線的 %2
-aiotbit.blocks.aiFaceCount: 檢測到人臉數量
-aiotbit.blocks.aiFaceValue: 第 %1 個人臉的 %2
-aiotbit.blocks.aiCatCount: 檢測到貓數量
-aiotbit.blocks.aiCatValue: 第 %1 隻貓的 %2
+aiotbit.blocks.aiTargetCount: 檢測到 %1 的數量
+aiotbit.blocks.aiTargetValue: 第 %1 個 %2 的 %3
+aiotbit.blocks.aiTargetFace: 人臉
+aiotbit.blocks.aiTargetCat: 貓
 aiotbit.blocks.aiBoxWidth: 寬
 aiotbit.blocks.aiBoxHeight: 高
 aiotbit.blocks.aiDetected: AI檢測/識別到？

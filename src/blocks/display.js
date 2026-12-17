@@ -390,7 +390,7 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { INDEX, COLOR, BRIGHTNESS } = args;
-          return `aiotbit.disp_led_set('${INDEX}', ${COLOR}, ${BRIGHTNESS})\n`;
+          return `aiotbit.disp_led_set(${INDEX}, ${COLOR}, ${BRIGHTNESS})\n`;
         },
       },
       {
@@ -404,7 +404,7 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `aiotbit.disp_led_off('${args.INDEX}')\n`;
+          return `aiotbit.disp_led_off(${args.INDEX})\n`;
         },
       },
     ],

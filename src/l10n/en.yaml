@@ -75,10 +75,10 @@ aiotbit.blocks.aiOnDetect: when AI detected or recognized
 aiotbit.blocks.aiQrcodeValue: QR code value
 aiotbit.blocks.aiLineCount: number of lines detected
 aiotbit.blocks.aiLineValue: line %1 of %2
-aiotbit.blocks.aiFaceCount: number of faces detected
-aiotbit.blocks.aiFaceValue: face %1 of %2
-aiotbit.blocks.aiCatCount: number of cats detected
-aiotbit.blocks.aiCatValue: cat %1 of %2
+aiotbit.blocks.aiTargetCount: number of %1 detected
+aiotbit.blocks.aiTargetValue: "%2 %1's %3"
+aiotbit.blocks.aiTargetFace: face
+aiotbit.blocks.aiTargetCat: cat
 aiotbit.blocks.aiBoxWidth: width
 aiotbit.blocks.aiBoxHeight: height
 aiotbit.blocks.aiDetected: AI detected or recognized?

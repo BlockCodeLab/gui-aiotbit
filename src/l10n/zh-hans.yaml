@@ -75,10 +75,10 @@ aiotbit.blocks.aiOnDetect: 当AI检测/识别到时
 aiotbit.blocks.aiQrcodeValue: 识别到二维码值
 aiotbit.blocks.aiLineCount: 检测到直线数量
 aiotbit.blocks.aiLineValue: 第 %1 条直线的 %2
-aiotbit.blocks.aiFaceCount: 检测到人脸数量
-aiotbit.blocks.aiFaceValue: 第 %1 个人脸的 %2
-aiotbit.blocks.aiCatCount: 检测到猫数量
-aiotbit.blocks.aiCatValue: 第 %1 只猫的 %2
+aiotbit.blocks.aiTargetCount: 检测到 %1 的数量
+aiotbit.blocks.aiTargetValue: 第 %1 个 %2 的 %3
+aiotbit.blocks.aiTargetFace: 人脸
+aiotbit.blocks.aiTargetCat: 猫
 aiotbit.blocks.aiBoxWidth: 宽
 aiotbit.blocks.aiBoxHeight: 高
 aiotbit.blocks.aiDetected: AI检测/识别到？

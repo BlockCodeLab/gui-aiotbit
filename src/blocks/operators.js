@@ -1,5 +1,5 @@
-import { translate, themeColors } from '@blockcode/core';
 import { ScratchBlocks } from '@blockcode/blocks';
+import { themeColors, translate } from '@blockcode/core';
 
 const ToBytes = `
 def to_bytes(val):
@@ -309,7 +309,7 @@ export default (i) => ({
       mpy(block) {
         const num1 = this.valueToCode(block, 'NUM1', this.ORDER_NONE);
         const num2 = this.valueToCode(block, 'NUM2', this.ORDER_NONE);
-        const code = `(${num1} % ${num2})`;
+        const code = `int(${num1} % ${num2})`;
         return [code, this.ORDER_MODULUS];
       },
     },

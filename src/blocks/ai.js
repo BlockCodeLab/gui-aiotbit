@@ -87,23 +87,40 @@ export default (i) => {
       },
       '---',
       {
-        // 检测到的人脸数量
-        id: 'aiFaceCount',
-        text: translate('aiotbit.blocks.aiFaceCount', 'number of faces detected'),
+        // 检测到的人脸/猫数量
+        id: 'aiTargetCount',
+        text: translate('aiotbit.blocks.aiTargetCount', 'number of %1 detected'),
         output: 'number',
+        inputs: {
+          TARGET: {
+            menu: [
+              [translate('aiotbit.blocks.aiTargetFace', 'face'), 'face'],
+              [translate('aiotbit.blocks.aiTargetCat', 'cat'), 'cat'],
+            ],
+            defaultValue: 'face',
+          },
+        },
         mpy(_, args, defs) {
-          return [`aiotbit.ai_face_count()`, this.ORDER_FUNCTION_CALL];
+          const fn = args.TARGET === 'cat' ? 'aiotbit.ai_cat_count()' : 'aiotbit.ai_face_count()';
+          return [fn, this.ORDER_FUNCTION_CALL];
         },
       },
       {
-        // 第 n 个人脸的某个框参数
-        id: 'aiFaceValue',
-        text: translate('aiotbit.blocks.aiFaceValue', 'face %1 %2'),
+        // 第 n 个人脸/猫的某个框参数
+        id: 'aiTargetValue',
+        text: translate('aiotbit.blocks.aiTargetValue', "%2 %1's %3"),
         output: 'number',
         inputs: {
           N: {
             type: 'integer',
             defaultValue: 1,
+          },
+          TARGET: {
+            menu: [
+              [translate('aiotbit.blocks.aiTargetFace', 'face'), 'face'],
+              [translate('aiotbit.blocks.aiTargetCat', 'cat'), 'cat'],
+            ],
+            defaultValue: 'face',
           },
           FIELD: {
             menu: [
@@ -116,41 +133,8 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return [`aiotbit.ai_face_value(${args.N}, '${args.FIELD}')`, this.ORDER_FUNCTION_CALL];
-        },
-      },
-      '---',
-      {
-        // 检测到的猫数量
-        id: 'aiCatCount',
-        text: translate('aiotbit.blocks.aiCatCount', 'number of cats detected'),
-        output: 'number',
-        mpy(_, args, defs) {
-          return [`aiotbit.ai_cat_count()`, this.ORDER_FUNCTION_CALL];
-        },
-      },
-      {
-        // 第 n 只猫的某个框参数
-        id: 'aiCatValue',
-        text: translate('aiotbit.blocks.aiCatValue', 'cat %1 %2'),
-        output: 'number',
-        inputs: {
-          N: {
-            type: 'integer',
-            defaultValue: 1,
-          },
-          FIELD: {
-            menu: [
-              ['x', 'x'],
-              ['y', 'y'],
-              [translate('aiotbit.blocks.aiBoxWidth', 'width'), 'width'],
-              [translate('aiotbit.blocks.aiBoxHeight', 'height'), 'height'],
-            ],
-            defaultValue: 'x',
-          },
-        },
-        mpy(_, args, defs) {
-          return [`aiotbit.ai_cat_value(${args.N}, '${args.FIELD}')`, this.ORDER_FUNCTION_CALL];
+          const fn = args.TARGET === 'cat' ? 'aiotbit.ai_cat_value' : 'aiotbit.ai_face_value';
+          return [`${fn}(${args.N}, '${args.FIELD}')`, this.ORDER_FUNCTION_CALL];
         },
       },
       '---',
