@@ -86,6 +86,7 @@ aiotbit.blocks.speechWakeStart: enable voice wake word, awake for %1 seconds
 aiotbit.blocks.speechWakeClose: disable voice wake word
 aiotbit.blocks.speechWakeNow: wake voice recognition for %1 seconds
 aiotbit.blocks.speechOnKeyword: when speech recognized %1
+aiotbit.blocks.speechOnWake: when woken up
 
 esp32.blocks.wait: wait %1 milliseconds
 esp32.blocks.break: break

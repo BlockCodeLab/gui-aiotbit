@@ -60,9 +60,10 @@ export default (i) => {
         text: translate('aiotbit.blocks.aiOnDetect', 'when AI detects or recognizes'),
         hat: true,
         mpy(block, args, defs) {
+          defs['aiotbit_install_ai'] = 'aiotbit.install_ai(_tasks__)';
           let branchCode = this.statementToCode(block) || this.PASS;
           branchCode = this.addEventTrap(branchCode, 'aidetect');
-          return `@aiotbit.ai_detect_callback\n${branchCode}`;
+          return `@_tasks__.append\n@aiotbit.ai_detect_cb\n${branchCode}`;
         },
       },
       {
@@ -257,6 +258,18 @@ export default (i) => {
       },
       '---',
       {
+        // 当语音唤醒时（事件积木）
+        id: 'speechOnWake',
+        text: translate('aiotbit.blocks.speechOnWake', 'when woken up'),
+        hat: true,
+        mpy(block, args, defs) {
+          defs['aiotbit_install_speech'] = 'aiotbit.install_speech(_tasks__)';
+          let branchCode = this.statementToCode(block) || this.PASS;
+          branchCode = this.addEventTrap(branchCode, 'speechwake');
+          return `@_tasks__.append\n@aiotbit.speech_wake_cb\n${branchCode}`;
+        },
+      },
+      {
         // 当语音识别到指定关键词时（事件积木）
         id: 'speechOnKeyword',
         text: translate('aiotbit.blocks.speechOnKeyword', 'when speech recognized %1'),
@@ -281,7 +294,7 @@ export default (i) => {
           }
           let branchCode = this.statementToCode(block) || this.PASS;
           branchCode = this.addEventTrap(branchCode, 'speech');
-          return `@aiotbit.speech_keyword(${phraseExpr})\n${branchCode}`;
+          return `@_tasks__.append\n@aiotbit.speech_keyword_cb(${phraseExpr})\n${branchCode}`;
         },
       },
     ],

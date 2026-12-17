@@ -86,6 +86,7 @@ aiotbit.blocks.speechWakeStart: 开启语音识别唤醒，唤醒后等待 %1 �
 aiotbit.blocks.speechWakeClose: 关闭语音识别唤醒
 aiotbit.blocks.speechWakeNow: 唤醒语音识别 %1 秒
 aiotbit.blocks.speechOnKeyword: 当语音识别到 %1
+aiotbit.blocks.speechOnWake: 当被唤醒时
 
 esp32.blocks.wait: 等待 %1 毫秒
 esp32.blocks.break: 跳出重复执行
