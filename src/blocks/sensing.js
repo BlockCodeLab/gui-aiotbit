@@ -5,17 +5,17 @@ import { getBoardPins } from './pins';
 
 // 手势判定条件：基于加速度（单位 g，板子水平朝上时约为 (0, 0, +1)）
 const gestureConditions = {
-  shake: 'abs((x * x + y * y + z * z) ** 0.5 - 1.0) > 0.6',
-  leds_up: 'z > 0.5',
-  leds_down: 'z < -0.5',
-  screen_up: 'z > 0.5',
-  screen_down: 'z < -0.5',
-  tilt_left: 'x < -0.5',
-  tilt_right: 'x > 0.5',
-  free_fall: '(x * x + y * y + z * z) ** 0.5 < 0.4',
-  '3g': '(x * x + y * y + z * z) ** 0.5 > 3',
-  '6g': '(x * x + y * y + z * z) ** 0.5 > 6',
-  '8g': '(x * x + y * y + z * z) ** 0.5 > 8',
+  shake: 'abs((x*x+y*y+z*z)**0.5-1.0)>0.6',
+  leds_up: 'y<-0.5',
+  leds_down: 'y>0.5',
+  screen_up: 'z>0.5',
+  screen_down: 'z<-0.5',
+  tilt_left: 'x<-0.5',
+  tilt_right: 'x>0.5',
+  free_fall: '(x*x+y*y+z*z)**0.5<0.4',
+  '3g': '(x*x+y*y+z*z)**0.5>3',
+  '6g': '(x*x+y*y+z*z)**0.5>6',
+  '8g': '(x*x+y*y+z*z)**0.5>8',
 };
 
 export default (i) => {
@@ -74,12 +74,12 @@ export default (i) => {
           const option = args.MAGNETIC_OPTION || 'x';
           if (option === 'strength') {
             return [
-              '(lambda a: (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) ** 0.5)(aiotbit.imu().get_mag())',
+              '(lambda a:(a[0]*a[0]+a[1]*a[1]+a[2]*a[2])**0.5)(aiotbit.sensor.imu().get_mag())',
               this.ORDER_FUNCTION_CALL,
             ];
           }
           const index = { x: 0, y: 1, z: 2 }[option] ?? 0;
-          return [`aiotbit.imu().get_mag()[${index}]`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.sensor.imu().get_mag()[${index}]`, this.ORDER_FUNCTION_CALL];
         },
         emu(_, args) {
           const option = args.MAGNETIC_OPTION || 'x';
@@ -92,7 +92,7 @@ export default (i) => {
         text: translate('aiotbit.blocks.compassHeading', 'compass heading'),
         output: 'number',
         mpy(_, args, defs) {
-          return ['aiotbit.heading()', this.ORDER_FUNCTION_CALL];
+          return ['aiotbit.sensor.heading()', this.ORDER_FUNCTION_CALL];
         },
         emu() {
           return [`runtime.getData('heading', 0)`, this.ORDER_FUNCTION_CALL];
@@ -103,7 +103,7 @@ export default (i) => {
         id: 'calibrateCompass',
         text: translate('aiotbit.blocks.calibrateCompass', 'calibrate compass'),
         mpy(_, args, defs) {
-          return 'aiotbit.imu().calibrate(20000, 20)\n';
+          return 'aiotbit.sensor.imu().calibrate(20000, 20)\n';
         },
       },
       '---',
@@ -121,12 +121,12 @@ export default (i) => {
           const option = args.XYZ_OPTION || 'x';
           if (option === 'strength') {
             return [
-              '(lambda a: (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) ** 0.5)(aiotbit.imu().get_accel())',
+              '(lambda a:(a[0]*a[0]+a[1]*a[1]+a[2]*a[2])**0.5)(aiotbit.sensor.imu().get_accel())',
               this.ORDER_FUNCTION_CALL,
             ];
           }
           const index = { x: 0, y: 1, z: 2 }[option] ?? 0;
-          return [`aiotbit.imu().get_accel()[${index}]`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.sensor.imu().get_accel()[${index}]`, this.ORDER_FUNCTION_CALL];
         },
         emu(_, args) {
           const option = args.XYZ_OPTION || 'x';
@@ -151,7 +151,7 @@ export default (i) => {
         mpy(_, args, defs) {
           const option = args.XYZ_OPTION || 'x';
           const index = { x: 0, y: 1, z: 2 }[option] ?? 0;
-          return [`aiotbit.imu().get_gyro()[${index}]`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.sensor.imu().get_gyro()[${index}]`, this.ORDER_FUNCTION_CALL];
         },
         emu(_, args) {
           const option = args.XYZ_OPTION || 'x';
@@ -174,11 +174,11 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const option = args.ROTATE_OPTION || 'pitch';
-          let code = 'aiotbit.imu().get_pitch_roll_deg()[0]';
+          let code = 'aiotbit.sensor.imu().get_pitch_roll_deg()[0]';
           if (option === 'roll') {
-            code = 'aiotbit.imu().get_pitch_roll_deg()[1]';
+            code = 'aiotbit.sensor.imu().get_pitch_roll_deg()[1]';
           } else if (option === 'yaw') {
-            code = 'aiotbit.imu().get_yaw_deg()';
+            code = 'aiotbit.sensor.imu().get_yaw_deg()';
           }
           return [code, this.ORDER_FUNCTION_CALL];
         },
@@ -210,12 +210,12 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          const option = args.OPTION || 'shake';
+          const option = args.OPTION || 'free_fall';
           const cond = gestureConditions[option] || gestureConditions.shake;
-          return [`((lambda x, y, z: ${cond})(*aiotbit.imu().get_accel()))`, this.ORDER_FUNCTION_CALL];
+          return [`(lambda x,y,z:${cond})(aiotbit.sensor.imu().get_accel())`, this.ORDER_FUNCTION_CALL];
         },
         emu(_, args) {
-          const option = args.OPTION || 'shake';
+          const option = args.OPTION || 'free_fall';
           return [`runtime.getData('gesture-${option}', false)`, this.ORDER_FUNCTION_CALL];
         },
       },
@@ -226,10 +226,10 @@ export default (i) => {
         text: translate('aiotbit.blocks.environmentTemperature', 'environment temperature (°C)'),
         output: 'number',
         mpy(_, args, defs) {
-          return ['aiotbit.env().temperature', this.ORDER_FUNCTION_CALL];
+          return ['aiotbit.sensor.env().temperature', this.ORDER_FUNCTION_CALL];
         },
         emu() {
-          return [`runtime.getData('environment-temperature', 0)`, this.ORDER_FUNCTION_CALL];
+          return [`runtime.getData('temperature', 0)`, this.ORDER_FUNCTION_CALL];
         },
       },
       {
@@ -238,10 +238,10 @@ export default (i) => {
         text: translate('aiotbit.blocks.environmentHumidity', 'environment humidity (%)'),
         output: 'number',
         mpy(_, args, defs) {
-          return ['aiotbit.env().humidity', this.ORDER_FUNCTION_CALL];
+          return ['aiotbit.sensor.env().humidity', this.ORDER_FUNCTION_CALL];
         },
         emu() {
-          return [`runtime.getData('environment-humidity', 0)`, this.ORDER_FUNCTION_CALL];
+          return [`runtime.getData('humidity', 0)`, this.ORDER_FUNCTION_CALL];
         },
       },
       {
@@ -250,10 +250,23 @@ export default (i) => {
         text: translate('aiotbit.blocks.environmentLight', 'environment light intensity'),
         output: 'number',
         mpy(_, args, defs) {
-          return ['aiotbit.env().als', this.ORDER_FUNCTION_CALL];
+          return ['(aiotbit.sensor.env().als*4096//65536)', this.ORDER_FUNCTION_CALL];
         },
         emu() {
-          return [`runtime.getData('environment-light', 0)`, this.ORDER_FUNCTION_CALL];
+          return [`runtime.getData('brightness', 0)`, this.ORDER_FUNCTION_CALL];
+        },
+      },
+      '---',
+      {
+        // 接近
+        id: 'proximity',
+        text: translate('aiotbit.blocks.proximity', 'proximity (screen)'),
+        output: 'number',
+        mpy(_, args, defs) {
+          return ['(aiotbit.sensor.env().ps*4096//65536)', this.ORDER_FUNCTION_CALL];
+        },
+        emu() {
+          return [`runtime.getData('proximity', 0)`, this.ORDER_FUNCTION_CALL];
         },
       },
       '---',
@@ -277,6 +290,14 @@ export default (i) => {
           }
           return [code, this.ORDER_FUNCTION_CALL];
         },
+        emu(block) {
+          const unit = block.getFieldValue('UNIT');
+          let code = 'runtime.times';
+          if (unit === 'SEC') {
+            code = `(${code} / 1000)`;
+          }
+          return [code];
+        },
       },
       '---',
       {
@@ -288,6 +309,10 @@ export default (i) => {
           defs['import_esp32'] = 'import esp32';
           const code = '((esp32.raw_temperature() - 32) * 5 / 9)';
           return [code, this.ORDER_FUNCTION_CALL];
+        },
+        emu(block) {
+          const code = `runtime.getData('temperature', 0)`;
+          return [code];
         },
       },
       '---',

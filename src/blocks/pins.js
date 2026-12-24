@@ -27,18 +27,8 @@ const ESP32S3_ADC_PINS = [
   ['P2', 'P2'],
   ['P3', 'P3'],
   ['P4', 'P4'],
-  ['P5', 'P5'],
-  ['P6', 'P6'],
-  ['P7', 'P7'],
-  ['P8', 'P8'],
-  ['P9', 'P9'],
   ['P10', 'P10'],
   ['P11', 'P11'],
-  ['P12', 'P12'],
-  ['P13', 'P13'],
-  ['P14', 'P14'],
-  ['P15', 'P15'],
-  ['P16', 'P16'],
 ];
 const I2C_CHANS = { channel: 0, scl: 'P19', sda: 'P20' };
 
@@ -151,6 +141,11 @@ export default () => {
           this.definitions_[pinName] = `${pinName} = Pin(${pin}, Pin.IN)`;
           return [`(${pinName}.value() == 1)`, this.ORDER_RELATIONAL];
         },
+        emu(block) {
+          const pinName = block.getFieldValue('PIN');
+          const code = `(runtime.getData("${pinName}", 0) > 459)`;
+          return [code];
+        },
       },
       {
         // 数字引脚是否为低电平？
@@ -168,6 +163,11 @@ export default () => {
           this.definitions_['import_pin'] = 'from machine import Pin';
           this.definitions_[pinName] = `${pinName} = Pin(${pin}, Pin.IN)`;
           return [`(${pinName}.value() == 0)`, this.ORDER_RELATIONAL];
+        },
+        emu(block) {
+          const pinName = block.getFieldValue('PIN');
+          const code = `(runtime.getData("${pinName}", 0) < 460)`;
+          return [code];
         },
       },
       {
@@ -189,6 +189,11 @@ export default () => {
           this.definitions_[`${pinName}_atten`] = `${pinName}.atten(ADC.ATTN_11DB)`;
           this.definitions_[`${pinName}_width`] = `${pinName}.width(ADC.WIDTH_10BIT)`;
           return [`${pinName}.read()`, this.ORD_FUNCTION_CALL];
+        },
+        emu(block) {
+          const pinName = block.getFieldValue('PIN');
+          const code = `runtime.getData("${pinName}", 0)`;
+          return [code];
         },
       },
       '---',

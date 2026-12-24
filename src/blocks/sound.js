@@ -20,7 +20,7 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `await aiotbit.snd_play_wait('/sd/' + ${args.FILE})\n`;
+          return `await aiotbit.audio.play_wait('/sd/' + ${args.FILE})\n`;
         },
       },
       {
@@ -35,8 +35,8 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           // 后台播放任务需在程序加载期（# Start! 收集 _tasks__ 之前）注册，故用 defs 落为模块级语句
-          defs['aiotbit_install_snd'] = 'aiotbit.install_sound(_tasks__)';
-          return `aiotbit.snd_play('/sd/' + ${args.FILE})\n`;
+          defs['aiotbit_install_snd'] = 'aiotbit.tasks.install_audio(_tasks__)';
+          return `aiotbit.audio.play('/sd/' + ${args.FILE})\n`;
         },
       },
       {
@@ -44,7 +44,7 @@ export default (i) => {
         id: 'soundStop',
         text: translate('aiotbit.blocks.soundStop', 'stop TF card sound'),
         mpy(_, args, defs) {
-          return 'aiotbit.snd_stop()\n';
+          return 'aiotbit.audio.stop()\n';
         },
       },
       '---',
@@ -63,7 +63,7 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `await aiotbit.snd_record_file(${args.DURATION}, '/sd/' + ${args.FILE})\n`;
+          return `await aiotbit.audio.record_file(${args.DURATION}, '/sd/' + ${args.FILE})\n`;
         },
       },
     ],

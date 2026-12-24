@@ -11,7 +11,7 @@ import getSerialBlocks from './serial';
 import getSoundBlocks from './sound';
 import getTextBlocks from './text';
 
-export { ESP32Generator } from './generator';
+export { AIotBitGenerator, AIotBitEmulatorGenerator } from './generator';
 
 export function buildBlocks() {
   const pinsBlocks = getPinsBlocks();

@@ -25,7 +25,10 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `aiotbit.disp_set_rotation(${args.ORIENTATION})\n`;
+          return `aiotbit.display.set_rotation(${args.ORIENTATION})\n`;
+        },
+        emu(_, args) {
+          return `runtime.setScreenOrientation('${args.ORIENTATION}');\n`;
         },
       },
       {
@@ -39,7 +42,11 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `aiotbit.disp_set_brightness(${args.PERCENT})\n`;
+          return `aiotbit.display.set_brightness(${args.PERCENT})\n`;
+        },
+        emu(_, args) {
+          const percent = args.PERCENT || 100;
+          return `runtime.setScreenBrightness(${percent});\n`;
         },
       },
       {
@@ -56,6 +63,9 @@ export default (i) => {
         },
         mpy(_, args) {
           return [args.PERCENT || 0];
+        },
+        emu(_, args) {
+          return [args.PERCENT || 0, this.ORDER_NONE];
         },
       },
       '---',
@@ -74,11 +84,11 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           if (args.ACTION === '0') {
-            return 'aiotbit.disp_cam_close()\n';
+            return 'aiotbit.display.cam_close()\n';
           }
           // 后台刷新任务需在程序加载期（# Start! 收集 _tasks__ 之前）注册，故用 defs 落为模块级语句
-          defs['aiotbit_install_cam'] = 'aiotbit.install_cam(_tasks__)';
-          return 'aiotbit.disp_cam_start()\n';
+          defs['aiotbit_install_cam'] = 'aiotbit.tasks.install_cam(_tasks__)';
+          return 'aiotbit.display.cam_start()\n';
         },
       },
       '---',
@@ -92,7 +102,11 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `aiotbit.disp_set_bg(${args.COLOR})\n`;
+          return `aiotbit.display.set_bg(${args.COLOR})\n`;
+        },
+        emu(_, args) {
+          const color = args.COLOR || "'#ffffff'";
+          return `runtime.setScreenBackground(${color});\n`;
         },
       },
       {
@@ -100,7 +114,10 @@ export default (i) => {
         id: 'screenClear',
         text: translate('aiotbit.blocks.screenClear', 'clear screen'),
         mpy(_, args, defs) {
-          return 'aiotbit.disp_clear()\n';
+          return 'aiotbit.display.clear()\n';
+        },
+        emu() {
+          return 'runtime.clearScreen();\n';
         },
       },
       '---',
@@ -124,7 +141,7 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { X, Y, NAME } = args;
-          return `aiotbit.disp_show_image(${NAME}, ${X}, ${Y}, ('img', ${NAME}, ${X}, ${Y}))\n`;
+          return `aiotbit.display.show_image(${NAME}, ${X}, ${Y}, ('img', ${NAME}, ${X}, ${Y}))\n`;
         },
       },
       {
@@ -138,7 +155,7 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `aiotbit.disp_photo(${args.NAME})\n`;
+          return `aiotbit.display.photo(${args.NAME})\n`;
         },
       },
       '---',
@@ -165,7 +182,12 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { X, Y, TEXT, COLOR } = args;
-          return `aiotbit.disp_label(${TEXT}, ${X}, ${Y}, ${COLOR}, ('text', ${X}, ${Y}))\n`;
+          return `aiotbit.display.label(${TEXT}, ${X}, ${Y}, ${COLOR}, ('text', ${X}, ${Y}))\n`;
+        },
+        emu(_, args) {
+          const { X, Y, TEXT } = args;
+          const color = args.COLOR || "'#ffffff'";
+          return `runtime.drawText(\`$\{${TEXT}}\`, ${X}, ${Y}, ${color});\n`;
         },
       },
       {
@@ -187,7 +209,12 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { LINE, TEXT, COLOR } = args;
-          return `aiotbit.disp_label(${TEXT}, 2, (int(${LINE}) - 1) * aiotbit.DISP_LINE_H, ${COLOR}, ('line', ${LINE}))\n`;
+          return `aiotbit.display.label(${TEXT}, 2, (int(${LINE}) - 1) * aiotbit.display.LINE_H, ${COLOR}, ('line', ${LINE}))\n`;
+        },
+        emu(_, args) {
+          const { LINE, TEXT } = args;
+          const color = args.COLOR || "'#ffffff'";
+          return `runtime.drawTextLine(\`$\{${TEXT}}\`, (${LINE}) - 1, ${color});\n`;
         },
       },
       '---',
@@ -210,7 +237,12 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { X, Y, COLOR } = args;
-          return `aiotbit.disp_dot(${X}, ${Y}, ${COLOR})\n`;
+          return `aiotbit.display.dot(${X}, ${Y}, ${COLOR})\n`;
+        },
+        emu(_, args) {
+          const { X, Y } = args;
+          const color = args.COLOR || "'#ffffff'";
+          return `runtime.drawPixel(${X}, ${Y}, ${color});\n`;
         },
       },
       {
@@ -224,7 +256,10 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `aiotbit.disp_set_line_width(${args.WIDTH})\n`;
+          return `aiotbit.display.set_line_width(${args.WIDTH})\n`;
+        },
+        emu(_, args) {
+          return `runtime.setLineWidth(${args.WIDTH});\n`;
         },
       },
       {
@@ -254,7 +289,12 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { X1, Y1, X2, Y2, COLOR } = args;
-          return `aiotbit.disp_line(${X1}, ${Y1}, ${X2}, ${Y2}, ${COLOR})\n`;
+          return `aiotbit.display.line(${X1}, ${Y1}, ${X2}, ${Y2}, ${COLOR})\n`;
+        },
+        emu(_, args) {
+          const { X1, Y1, X2, Y2 } = args;
+          const color = args.COLOR || "'#ffffff'";
+          return `runtime.drawLine(${X1}, ${Y1}, ${X2}, ${Y2}, ${color});\n`;
         },
       },
       {
@@ -284,7 +324,12 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { X, Y, WIDTH, HEIGHT, COLOR } = args;
-          return `aiotbit.disp_rect(${X}, ${Y}, ${WIDTH}, ${HEIGHT}, ${COLOR})\n`;
+          return `aiotbit.display.rect(${X}, ${Y}, ${WIDTH}, ${HEIGHT}, ${COLOR})\n`;
+        },
+        emu(_, args) {
+          const { X, Y, WIDTH, HEIGHT } = args;
+          const color = args.COLOR || "'#ffffff'";
+          return `runtime.drawRect(${X}, ${Y}, ${WIDTH}, ${HEIGHT}, ${color});\n`;
         },
       },
       {
@@ -310,7 +355,12 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { X, Y, RADIUS, COLOR } = args;
-          return `aiotbit.disp_circle(${X}, ${Y}, ${RADIUS}, ${COLOR})\n`;
+          return `aiotbit.display.circle(${X}, ${Y}, ${RADIUS}, ${COLOR})\n`;
+        },
+        emu(_, args) {
+          const { X, Y, RADIUS } = args;
+          const color = args.COLOR || "'#ffffff'";
+          return `runtime.drawEllipse(${X}, ${Y}, ${RADIUS}, ${RADIUS}, ${color});\n`;
         },
       },
       '---',
@@ -341,7 +391,12 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { X, Y, WIDTH, HEIGHT, COLOR } = args;
-          return `aiotbit.disp_fill_rect(${X}, ${Y}, ${WIDTH}, ${HEIGHT}, ${COLOR})\n`;
+          return `aiotbit.display.fill_rect(${X}, ${Y}, ${WIDTH}, ${HEIGHT}, ${COLOR})\n`;
+        },
+        emu(_, args) {
+          const { X, Y, WIDTH, HEIGHT } = args;
+          const color = args.COLOR || "'#ffffff'";
+          return `runtime.fillRect(${X}, ${Y}, ${WIDTH}, ${HEIGHT}, ${color});\n`;
         },
       },
       {
@@ -367,7 +422,12 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { X, Y, RADIUS, COLOR } = args;
-          return `aiotbit.disp_fill_circle(${X}, ${Y}, ${RADIUS}, ${COLOR})\n`;
+          return `aiotbit.display.fill_circle(${X}, ${Y}, ${RADIUS}, ${COLOR})\n`;
+        },
+        emu(_, args) {
+          const { X, Y, RADIUS } = args;
+          const color = args.COLOR || "'#ffffff'";
+          return `runtime.fillEllipse(${X}, ${Y}, ${RADIUS}, ${RADIUS}, ${color});\n`;
         },
       },
       '---',
@@ -390,7 +450,14 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           const { INDEX, COLOR, BRIGHTNESS } = args;
-          return `aiotbit.disp_led_set(${INDEX}, ${COLOR}, ${BRIGHTNESS})\n`;
+          return `aiotbit.display.led_set(${INDEX}, ${COLOR}, ${BRIGHTNESS})\n`;
+        },
+        emu(_, args) {
+          const { INDEX, COLOR, BRIGHTNESS } = args;
+          const color = COLOR || "'#ffffff'";
+          const brightness = BRIGHTNESS || 10;
+          const indexes = INDEX === '0' ? [0, 1, 2] : [parseInt(INDEX, 10) - 1];
+          return indexes.map((index) => `runtime.setLed(${index}, ${color}, ${brightness});\n`).join('');
         },
       },
       {
@@ -404,7 +471,12 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `aiotbit.disp_led_off(${args.INDEX})\n`;
+          return `aiotbit.display.led_off(${args.INDEX})\n`;
+        },
+        emu(_, args) {
+          const { INDEX } = args;
+          const indexes = INDEX === '0' ? [0, 1, 2] : [parseInt(INDEX, 10) - 1];
+          return indexes.map((index) => `runtime.setLed(${index}, 'white', 0);\n`).join('');
         },
       },
     ],

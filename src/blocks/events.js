@@ -1,3 +1,4 @@
+import { ScratchBlocks } from '@blockcode/blocks';
 import { themeColors, translate } from '@blockcode/core';
 
 export default (i) => {
@@ -24,6 +25,55 @@ export default (i) => {
           let code = '';
           code += '@_tasks__.append\n';
           code += branchCode;
+          return code;
+        },
+        emu(block) {
+          let branchCode = this.statementToCode(block);
+          branchCode = this.addEventTrap(branchCode, block.id);
+          branchCode = branchCode.replace('(done) => {\n', '(done) => {\n');
+          const code = `runtime.when('start', ${branchCode});\n`;
+          return code;
+        },
+      },
+      '---',
+      {
+        // 按键按下
+        id: 'whenkeypressed',
+        text: ScratchBlocks.Msg.EVENT_WHENKEYPRESSED,
+        hat: true,
+        inputs: {
+          KEY_OPTION: {
+            type: 'string',
+            defaultValue: 'a',
+            menu: [
+              ['A', 'a'],
+              ['B', 'b'],
+            ],
+          },
+        },
+        mpy(block) {
+          const key = block.getFieldValue('KEY_OPTION');
+          const flagName = this.createName('event_flag');
+          this.definitions_[flagName] = `${flagName} = asyncio.ThreadSafeFlag()`;
+
+          let branchCode = this.statementToCode(block) || this.PASS;
+          let code = '';
+          code += 'while True:\n';
+          code += `  await ${flagName}.wait()\n`;
+          code += branchCode;
+
+          branchCode = this.prefixLines(code, this.INDENT);
+          branchCode = this.addEventTrap(branchCode, 'button_pressed');
+          code = '@_tasks__.append\n';
+          code += branchCode;
+          code += `button_${key}.on_pressed(lambda _: ${flagName}.set())\n`;
+          return code;
+        },
+        emu(block) {
+          const key = block.getFieldValue('KEY_OPTION');
+          let branchCode = this.statementToCode(block);
+          branchCode = this.addEventTrap(branchCode, block.id);
+          const code = `runtime.when('pressed:${key}', ${branchCode});\n`;
           return code;
         },
       },
@@ -69,6 +119,20 @@ export default (i) => {
 
           return `${timerName}.init(mode=Timer.PERIODIC, period=${period}, callback=lambda _: ${flagName}.set())\n`;
         },
+        emu(block) {
+          const period = this.valueToCode(block, 'PERIOD', this.ORDER_NONE) || 500;
+          let id = parseInt(block.getFieldValue('ID') || '1', 10) - 1;
+          if (id < 0) {
+            id = 0;
+          }
+          const timerName = `timer_${id}`;
+          this.definitions_[timerName] = `let ${timerName};`;
+          const branchCode = this.statementToCode(block, 'SUBSTACK');
+
+          let code = '';
+          code += `${timerName} = setInterval(() => {\n${branchCode}}, ${period});\n`;
+          return code;
+        },
       },
       {
         // 关闭定时器
@@ -85,6 +149,14 @@ export default (i) => {
             id = 0;
           }
           const code = `timer_${id}.deinit()\n`;
+          return code;
+        },
+        emu(block) {
+          let id = parseInt(block.getFieldValue('ID') || '1', 10) - 1;
+          if (id < 0) {
+            id = 0;
+          }
+          const code = `clearInterval(timer_${id});\n`;
           return code;
         },
       },

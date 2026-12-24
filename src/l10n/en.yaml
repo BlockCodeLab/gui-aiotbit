@@ -4,6 +4,26 @@ aiotbit.menubar.device.caching: Caching {name} latest firmware...
 aiotbit.menubar.device.firmware.aiotbit: aiot:bit
 aiotbit.menubar.device.firmware.xiaozhi: Xiaozhi
 
+aiotbit.emu.greenFlag: Go
+aiotbit.emu.stop: Stop
+aiotbit.emu.smallStage: Switch to small stage
+aiotbit.emu.largeStage: Switch to large stage
+aiotbit.emu.previewCode: Preview Code
+aiotbit.emu.enable: Enable Emulator
+aiotbit.emu.compass: Compass
+aiotbit.emu.accelerometer: Accelerometer
+aiotbit.emu.rotation: Rotation
+aiotbit.emu.pitch: Pitch
+aiotbit.emu.roll: Roll
+aiotbit.emu.yaw: Yaw
+aiotbit.emu.brightness: Brightness
+aiotbit.emu.proximity: Proximity
+aiotbit.emu.temperature: Temperature
+aiotbit.emu.humidity: Humidity
+aiotbit.emu.pins: Pins
+aiotbit.emu.touchPins: Touch
+aiotbit.emu.addPin: Add a pin to emulator
+
 aiotbit.blocks.ai: AI
 aiotbit.blocks.magneticForce: magnetic force %1
 aiotbit.blocks.strength: strength
@@ -30,6 +50,7 @@ aiotbit.blocks.gesture8g: 8g
 aiotbit.blocks.environmentTemperature: environment temperature (°C)
 aiotbit.blocks.environmentHumidity: environment humidity (%)
 aiotbit.blocks.environmentLight: environment light intensity
+aiotbit.blocks.proximity: proximity (screen)
 aiotbit.blocks.display: display
 aiotbit.blocks.screenOrientation: init screen orientation %1
 aiotbit.blocks.orientUp: up

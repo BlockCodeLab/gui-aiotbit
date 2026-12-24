@@ -4,6 +4,27 @@ aiotbit.menubar.device.caching: 正在緩存 {name} 最新固件...
 aiotbit.menubar.device.firmware.aiotbit: aiot:bit
 aiotbit.menubar.device.firmware.xiaozhi: 小智
 
+aiotbit.emu.greenFlag: 運行
+aiotbit.emu.stop: 停止
+aiotbit.emu.smallStage: 縮小舞臺
+aiotbit.emu.largeStage: 放大舞臺
+aiotbit.emu.previewCode: 預覽代碼
+aiotbit.emu.enable: 開啟模擬器
+aiotbit.emu.compass: 指南針（北）
+aiotbit.emu.accelerometer: 加速度計
+aiotbit.emu.rotation: 旋轉
+aiotbit.emu.pitch: 俯仰
+aiotbit.emu.roll: 橫滾
+aiotbit.emu.yaw: 偏航
+aiotbit.emu.brightness: 亮度
+aiotbit.emu.distance: 距離
+aiotbit.emu.temperature: 溫度
+aiotbit.emu.humidity: 濕度
+aiotbit.emu.proximity: 接近屏幕
+aiotbit.emu.pins: 引腳
+aiotbit.emu.touchPins: 觸摸
+aiotbit.emu.addPin: 添加引腳至模擬器
+
 aiotbit.blocks.ai: AI
 aiotbit.blocks.magneticForce: 磁力%1
 aiotbit.blocks.strength: 強度
@@ -30,6 +51,7 @@ aiotbit.blocks.gesture8g: 8g
 aiotbit.blocks.environmentTemperature: 環境溫度（°C）
 aiotbit.blocks.environmentHumidity: 環境濕度（%）
 aiotbit.blocks.environmentLight: 環境光強度
+aiotbit.blocks.proximity: 接近屏幕
 aiotbit.blocks.display: 顯示
 aiotbit.blocks.screenOrientation: 初始化屏幕方向 %1
 aiotbit.blocks.orientUp: 上

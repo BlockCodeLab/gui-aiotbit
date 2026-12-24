@@ -1,0 +1,22 @@
+.emulator-button {
+  position: absolute;
+  top: 0;
+  right: calc(var(--space) / 2);
+  transform: translateY(-100%);
+}
+
+.emulator-button button {
+  margin-bottom: calc(var(--space) - 2px);
+  padding: 0 var(--space);
+  height: 34px;
+}
+
+.emulator-button img {
+  margin-right: 2px;
+}
+
+.preview-code-button {
+  /*transform: translateX(50%) translateY(-100%);*/
+  z-index: var(--z-index-stage-question);
+  /*right: -311px;*/
+}

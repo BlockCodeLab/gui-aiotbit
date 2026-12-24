@@ -1,14 +1,15 @@
 import './l10n';
 
-import { blocksTab, codeReviewTab, ScratchBlocks } from '@blockcode/blocks';
+import { blocksTab, CodeReview, codeReviewTab, ScratchBlocks } from '@blockcode/blocks';
 import { terminalTab } from '@blockcode/code';
 import { Text } from '@blockcode/core';
 import { svgAsDataUri } from '@blockcode/utils';
 
 import { DownloadLabel } from './components/bar-items/download-label';
-import { ESP32BlocksEditor } from './components/blocks-editor/blocks-editor';
+import { AiotBlocksEditor } from './components/blocks-editor/blocks-editor';
 import { DeviceIcon } from './components/device-menu/device-icon';
 import { DeviceMenu } from './components/device-menu/device-menu';
+import { Sidedock } from './components/sidedock/sidedock';
 import { createDefaultProject } from './lib/default-project';
 
 export default {
@@ -83,13 +84,24 @@ export default {
   tabs: [
     {
       ...blocksTab,
-      Content: ESP32BlocksEditor,
+      Content: AiotBlocksEditor,
     },
     {
       ...codeReviewTab,
     },
+    DEBUG && {
+      ...codeReviewTab,
+      Content: () => <CodeReview keyName="script" />,
+    },
     {
       ...terminalTab,
+    },
+  ],
+
+  docks: [
+    {
+      expand: 'right',
+      Content: Sidedock,
     },
   ],
 };

@@ -46,11 +46,11 @@ export default (i) => {
         },
         mpy(_, args, defs) {
           if (args.MODE === 'off') {
-            return 'aiotbit.ai_stop()\n';
+            return 'aiotbit.ai.stop()\n';
           }
           // 后台刷新任务需在程序加载期（# Start! 收集 _tasks__ 之前）注册，故用 defs 落为模块级语句
-          defs['aiotbit_install_ai'] = 'aiotbit.install_ai(_tasks__)';
-          return `aiotbit.ai_start('${args.MODE}')\n`;
+          defs['aiotbit_install_ai'] = 'aiotbit.tasks.install_ai(_tasks__)';
+          return `aiotbit.ai.start('${args.MODE}')\n`;
         },
       },
       '---',
@@ -60,10 +60,10 @@ export default (i) => {
         text: translate('aiotbit.blocks.aiOnDetect', 'when AI detects or recognizes'),
         hat: true,
         mpy(block, args, defs) {
-          defs['aiotbit_install_ai'] = 'aiotbit.install_ai(_tasks__)';
+          defs['aiotbit_install_ai'] = 'aiotbit.tasks.install_ai(_tasks__)';
           let branchCode = this.statementToCode(block) || this.PASS;
           branchCode = this.addEventTrap(branchCode, 'aidetect');
-          return `@_tasks__.append\n@aiotbit.ai_detect_cb\n${branchCode}`;
+          return `@_tasks__.append\n@aiotbit.ai.detect_cb\n${branchCode}`;
         },
       },
       {
@@ -72,7 +72,7 @@ export default (i) => {
         text: translate('aiotbit.blocks.aiDetected', 'AI detected or recognized?'),
         output: 'boolean',
         mpy(_, args, defs) {
-          return [`aiotbit.ai_detected()`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.ai.detected()`, this.ORDER_FUNCTION_CALL];
         },
       },
       '---',
@@ -82,7 +82,7 @@ export default (i) => {
         text: translate('aiotbit.blocks.aiQrcodeValue', 'QR code value'),
         output: 'string',
         mpy(_, args, defs) {
-          return [`aiotbit.ai_qrcode_value()`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.ai.qrcode_value()`, this.ORDER_FUNCTION_CALL];
         },
       },
       '---',
@@ -101,7 +101,7 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          const fn = args.TARGET === 'cat' ? 'aiotbit.ai_cat_count()' : 'aiotbit.ai_face_count()';
+          const fn = args.TARGET === 'cat' ? 'aiotbit.ai.cat_count()' : 'aiotbit.ai.face_count()';
           return [fn, this.ORDER_FUNCTION_CALL];
         },
       },
@@ -133,7 +133,7 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          const fn = args.TARGET === 'cat' ? 'aiotbit.ai_cat_value' : 'aiotbit.ai_face_value';
+          const fn = args.TARGET === 'cat' ? 'aiotbit.ai.cat_value' : 'aiotbit.ai.face_value';
           return [`${fn}(${args.N}, '${args.FIELD}')`, this.ORDER_FUNCTION_CALL];
         },
       },
@@ -144,7 +144,7 @@ export default (i) => {
         text: translate('aiotbit.blocks.aiLineCount', 'number of lines detected'),
         output: 'number',
         mpy(_, args, defs) {
-          return [`aiotbit.ai_line_count()`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.ai.line_count()`, this.ORDER_FUNCTION_CALL];
         },
       },
       {
@@ -168,7 +168,7 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return [`aiotbit.ai_line_value(${args.N}, '${args.FIELD}')`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.ai.line_value(${args.N}, '${args.FIELD}')`, this.ORDER_FUNCTION_CALL];
         },
       },
       '---',
@@ -183,7 +183,7 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return `await aiotbit.ai_say(${args.TEXT})\n`;
+          return `await aiotbit.ai.say(${args.TEXT})\n`;
         },
       },
       {
@@ -198,7 +198,7 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          return [`aiotbit.ai_num_speech(${args.NUM})`, this.ORDER_FUNCTION_CALL];
+          return [`aiotbit.ai.num_speech(${args.NUM})`, this.ORDER_FUNCTION_CALL];
         },
       },
       '---',
@@ -213,8 +213,8 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          defs['aiotbit_install_speech'] = 'aiotbit.install_speech(_tasks__)';
-          return `aiotbit.speech_enable(${args.DURATION} * 1000)\n`;
+          defs['aiotbit_install_speech'] = 'aiotbit.tasks.install_speech(_tasks__)';
+          return `aiotbit.speech.enable(${args.DURATION} * 1000)\n`;
         },
       },
       {
@@ -222,7 +222,7 @@ export default (i) => {
         id: 'speechWakeClose',
         text: translate('aiotbit.blocks.speechWakeClose', 'disable voice wake word'),
         mpy(_, args, defs) {
-          return 'aiotbit.speech_disable()\n';
+          return 'aiotbit.speech.disable()\n';
         },
       },
       {
@@ -236,8 +236,8 @@ export default (i) => {
           },
         },
         mpy(_, args, defs) {
-          defs['aiotbit_install_speech'] = 'aiotbit.install_speech(_tasks__)';
-          return `aiotbit.speech_wake(${args.DURATION} * 1000)\n`;
+          defs['aiotbit_install_speech'] = 'aiotbit.tasks.install_speech(_tasks__)';
+          return `aiotbit.speech.wake(${args.DURATION} * 1000)\n`;
         },
       },
       '---',
@@ -247,10 +247,10 @@ export default (i) => {
         text: translate('aiotbit.blocks.speechOnWake', 'when woken up'),
         hat: true,
         mpy(block, args, defs) {
-          defs['aiotbit_install_speech'] = 'aiotbit.install_speech(_tasks__)';
+          defs['aiotbit_install_speech'] = 'aiotbit.tasks.install_speech(_tasks__)';
           let branchCode = this.statementToCode(block) || this.PASS;
           branchCode = this.addEventTrap(branchCode, 'speechwake');
-          return `@_tasks__.append\n@aiotbit.speech_wake_cb\n${branchCode}`;
+          return `@_tasks__.append\n@aiotbit.speech.wake_cb\n${branchCode}`;
         },
       },
       {
@@ -265,7 +265,7 @@ export default (i) => {
           },
         },
         mpy(block, args, defs) {
-          defs['aiotbit_install_speech'] = 'aiotbit.install_speech(_tasks__)';
+          defs['aiotbit_install_speech'] = 'aiotbit.tasks.install_speech(_tasks__)';
           let phraseExpr = args.KEYWORD;
           const rawBlock = block.getInputTargetBlock('KEYWORD');
           let rawText = rawBlock && rawBlock.getFieldValue ? rawBlock.getFieldValue('TEXT') : null;
@@ -278,7 +278,7 @@ export default (i) => {
           }
           let branchCode = this.statementToCode(block) || this.PASS;
           branchCode = this.addEventTrap(branchCode, 'speech');
-          return `@_tasks__.append\n@aiotbit.speech_keyword_cb(${phraseExpr})\n${branchCode}`;
+          return `@_tasks__.append\n@aiotbit.speech.keyword_cb(${phraseExpr})\n${branchCode}`;
         },
       },
     ],
